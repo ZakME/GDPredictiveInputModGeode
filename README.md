@@ -5,6 +5,7 @@ Will not be releasing ready-to-run build. Build instructions are below.
 A Geode mod for Geometry Dash 2.2091 that saves you from clicking a hair too early.
 
 **Built on experimental Geode v6 branch because current geode release doesn't support 2.2091**
+In theory, it should now be ported 100% for geode final release v6 but i havent tested whatsoever
 
 Every time you click, the mod quickly plays out what would happen. If clicking right now would kill you but clicking a tick or two later wouldn't, it holds your click for those few ticks and lets it through at the right moment. If no small delay would save you, it doesn't touch anything and you just die like normal (skill issue).
 
