@@ -122,8 +122,8 @@ namespace pib {
         p->m_collisionLogBottom->removeAllObjects();
         p->m_collisionLogLeft->removeAllObjects();
         p->m_collisionLogRight->removeAllObjects();
-        p->m_unk50C = p->m_lastCollisionBottom;
-        p->m_unk510 = p->m_lastCollisionTop;
+        p->m_prevCollisionBottom = p->m_lastCollisionBottom;
+        p->m_prevCollisionTop = p->m_lastCollisionTop;
         p->m_lastCollisionBottom = -1;
         p->m_lastCollisionTop = -1;
         p->m_lastCollisionLeft = -1;

@@ -34,14 +34,15 @@ const levelPointers = new Set([
 
 // Value-type containers holding per-player orb/pad/button bookkeeping.
 const containers = new Set([
-    "m_ringRelatedSet", "m_touchedRings", "m_jumpPadRelated", "m_holdingButtons",
+    "m_usedRings", "m_touchedRings", "m_touchedForceIds", "m_holdingButtons",
     "m_potentialSlopeMap", "m_rotateObjectsRelated",
 ]);
 
 const out = [];
 let skipped = [];
 for (let i = start + 1; i < lines.length && !/^}/.test(lines[i]); i++) {
-    const m = lines[i].match(/^\s+([A-Za-z_][\w:<>, ]*?\*?)\s+(m_\w+)(\[(\d+)\])?;/);
+    // `*` may appear anywhere in the type, e.g. std::unordered_map<int, GameObject*>.
+    const m = lines[i].match(/^\s+([A-Za-z_][\w:<>,* ]*?)\s+(m_\w+)(\[(\d+)\])?;/);
     if (!m) continue;
     const [, type, name, , arrayLen] = m;
     const t = type.trim();
