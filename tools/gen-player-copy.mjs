@@ -41,7 +41,8 @@ const containers = new Set([
 const out = [];
 let skipped = [];
 for (let i = start + 1; i < lines.length && !/^}/.test(lines[i]); i++) {
-    const m = lines[i].match(/^\s+([A-Za-z_][\w:<>, ]*?\*?)\s+(m_\w+)(\[(\d+)\])?;/);
+    // `*` may appear anywhere in the type, e.g. std::unordered_map<int, GameObject*>.
+    const m = lines[i].match(/^\s+([A-Za-z_][\w:<>,* ]*?)\s+(m_\w+)(\[(\d+)\])?;/);
     if (!m) continue;
     const [, type, name, , arrayLen] = m;
     const t = type.trim();

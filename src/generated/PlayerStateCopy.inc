@@ -45,6 +45,7 @@ dst->m_collidingWithSlopeId = src->m_collidingWithSlopeId;
 dst->m_slopeIsDownhill = src->m_slopeIsDownhill;
 dst->m_slopeAngleRadians = src->m_slopeAngleRadians;
 dst->m_rotateObjectsRelated = src->m_rotateObjectsRelated;
+dst->m_potentialSlopeMap = src->m_potentialSlopeMap;
 dst->m_rotationSpeed = src->m_rotationSpeed;
 dst->m_rotateSpeed = src->m_rotateSpeed;
 dst->m_isRotating = src->m_isRotating;
